@@ -1,9 +1,15 @@
 services:
   postgres:
-    image: 'postgres:latest'
+    image: 'postgres:18'
+    container_name: 'MarketLenz'
     environment:
-      - 'POSTGRES_DB=mydatabase'
-      - 'POSTGRES_PASSWORD=secret'
-      - 'POSTGRES_USER=myuser'
+      - 'POSTGRES_DB=MarkerLenzUsersInfo'
+      - 'POSTGRES_PASSWORD=admin123'
+      - 'POSTGRES_USER=Kashi'
     ports:
-      - '5432'
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+
+volumes:
+  postgres_data:
